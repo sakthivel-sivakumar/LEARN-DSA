@@ -1,16 +1,13 @@
 class Solution {
     public int numIdenticalPairs(int[] arr) {
-
-        int c = 0;
         int n = arr.length;
-        for(int i=0; i<n; i++){
-            for(int j=i+1; j<n; j++){
-                if(arr[i] == arr[j]){
-                    c++;
-                }
+        int count = 0;
+        for(int i=0;i<n;i++){
+            for(int j=i+1;j<n;j++){
+                if(arr[i]== arr[j])
+                count++;
             }
         }
-        return c;
-       
+        return count;
     }
 }
