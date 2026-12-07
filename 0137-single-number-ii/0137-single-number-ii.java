@@ -1,14 +1,15 @@
 class Solution {
-    public int singleNumber(int[] nums) {
-        HashMap<Integer,Integer> hm = new HashMap<>();
-        int res = 0;
-        for(int i:nums){
-            hm.put(i,hm.getOrDefault(i,0)+1);
-            
+    public int singleNumber(int[] arr) {
+       int n = arr.length;
+       for(int i=0;i<n;i++){
+        int c = 1;
+        for(int j= 0 ;j<n;j++){
+            if(i!=j && arr[i] == arr[j])
+            c++;
         }
-        for(int i:hm.keySet())
-            if(hm.get(i) == 1)
-                res = i;
-        return res;
+        if(c == 1)
+            return arr[i];
+       } 
+       return -1;
     }
 }
