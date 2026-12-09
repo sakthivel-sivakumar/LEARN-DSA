@@ -1,17 +1,15 @@
-import java.util.Arrays;
 class Solution {
-    public int numRescueBoats(int[] arr, int k) {
+    public int numRescueBoats(int[] arr, int limit) {
         Arrays.sort(arr);
-        int i = 0;
-        int j = arr.length-1;
-        int trips = 0;
-        while(i<=j){
-           if(arr[i] + arr[j] <= k)
-                i++;
-            j--;
-            trips++;
-        }
+        int left = 0; int right = arr.length-1;
 
-        return trips;
+        int trip = 0;
+        while(left <= right){
+            if(arr[left] + arr[right] <= limit)
+                left++; 
+            trip++;
+            right--;
+        }
+        return trip;
     }
 }
