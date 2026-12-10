@@ -1,23 +1,22 @@
 class Solution {
-   public int totalFruit(int[] fruits) {
-            int i = 0, max = 0;
-            HashMap<Integer, Integer> map = new HashMap<>();
+    public int totalFruit(int[] arr) {
+        HashMap<Integer,Integer> hm = new HashMap<>();
+        int left = 0;
+        int maxFruits = 0;
+        for(int right = 0 ; right < arr.length ; right++){
+            hm.put(arr[right] , hm.getOrDefault(arr[right] , 0)  + 1);
 
-            for (int j = 0; j < fruits.length; j++) {
-                map.put(fruits[j], map.getOrDefault(fruits[j], 0) + 1);
-
-                while (map.size() > 2) {
-                    map.put(fruits[i], map.get(fruits[i]) - 1);
-                    if (map.get(fruits[i]) == 0) {
-                        map.remove(fruits[i]);
-                    }
-                    i++;
-                }
-
-                max = Math.max(max, j - i + 1);
+            while(hm.size() > 2){
+                hm.put(arr[left] , hm.get(arr[left]) - 1);
+                if(hm.get(arr[left]) == 0)
+                    hm.remove(arr[left]);
+                left++;
             }
 
-            return max;
+            maxFruits = Math.max(maxFruits , right - left + 1);
         }
 
+        return maxFruits;
+
+    }
 }
