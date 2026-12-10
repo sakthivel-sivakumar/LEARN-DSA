@@ -1,22 +1,20 @@
 class Solution {
     public double findMaxAverage(int[] arr, int k) {
         int left = 0;
-        double sum = 0;
-        double ans = Double.NEGATIVE_INFINITY;
+        double curr_sum = 0;
+        double max_sum = Integer.MIN_VALUE;
+        for(int right = 0; right < arr.length ; right++){
+            curr_sum = curr_sum + arr[right];
 
-        for (int right = 0; right < arr.length; right++) {
-
-            sum += arr[right];
-
-            if (right - left + 1 == k) {
-
-                ans = Math.max(ans, sum / k);
-
-                sum -= arr[left];
-                left++;
+            if(right - left + 1 > k){
+               curr_sum = curr_sum - arr[left]; 
+               left++;
             }
+
+             if(right - left + 1 == k)
+                max_sum = Math.max(max_sum , curr_sum);
         }
 
-        return ans;
+        return max_sum/k;
     }
 }
